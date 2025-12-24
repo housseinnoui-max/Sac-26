@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chik & Sac -  </title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+
+body{background:#f6f0f2;color:#333}
+
+/* HEADER */
+header{
+background:linear-gradient(90deg,#7a2c4a,#d36c9b);
+color:#fff;
+padding:18px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+/* SLIDER */
+.slider{
+position:relative;
+width:100%;
+height:360px;
+overflow:hidden;
+background:#000;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+opacity:0;
+transition:opacity 1s ease;
+}
+
+.slide.active{opacity:1}
+
+.slide img{
+width:100%;
+height:100%;
+object-fit:contain;
+background:#000;
+}
+
+.arrow{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+background:rgba(0,0,0,.5);
+color:#fff;
+border:none;
+width:42px;
+height:42px;
+border-radius:50%;
+cursor:pointer;
+z-index:10;
+}
+
+.arrow.left{right:10px}
+.arrow.right{left:10px}
+
+.dots{
+position:absolute;
+bottom:12px;
+width:100%;
+text-align:center;
+}
+
+.dot{
+width:9px;height:9px;
+background:#ccc;
+display:inline-block;
+border-radius:50%;
+margin:4px;
+cursor:pointer;
+}
+
+.dot.active{background:#d36c9b}
+
+/* CARD */
+.card{
+background:#fff;
+margin:25px 15px;
+padding:25px;
+border-radius:18px;
+box-shadow:0 10px 25px rgba(0,0,0,.1);
+text-align:center;
+}
+
+.price{
+font-size:28px;
+color:#d36c9b;
+margin-top:10px;
+font-weight:bold;
+}
+
+/* FORM */
+form{
+background:#fff;
+margin:20px 15px;
+padding:25px;
+border-radius:18px;
+box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+label{display:block;margin-top:15px;font-weight:bold}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin-top:6px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:15px;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:14px;
+background:#d36c9b;
+color:#fff;
+border:none;
+border-radius:12px;
+font-size:18px;
+cursor:pointer;
+}
+
+button:hover{background:#b65582}
+
+footer{
+margin-top:30px;
+padding:20px;
+background:#7a2c4a;
+color:#fff;
+text-align:center;
+}
+
+/* Bag selection */
+.bags{
+display:grid;
+gap:12px;
+margin-bottom:20px;
+}
+
+.bag-card{
+display:flex;
+align-items:center;
+gap:12px;
+padding:12px;
+border-radius:14px;
+border:2px solid #eee;
+cursor:pointer;
+transition:.3s;
+}
+
+.bag-card img{
+width:60px;height:60px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.bag-card strong{display:block}
+.bag-card span{color:#d36c9b;font-weight:bold}
+
+.bag-card input{display:none}
+
+.bag-card:has(input:checked){
+border-color:#d36c9b;
+background:#fdf1f6;
+}
+</style>
+</head>
+
+<body>
+
+<header>Chik & Sac   </header>
+
+<!-- SLIDER -->
+<div class="slider">
+<button class="arrow left" onclick="prevSlide()"></button>
+<button class="arrow right" onclick="nextSlide()"></button>
+
+<div class="slide active"><img src="slide1.jpg"></div>
+<div class="slide"><img src="slide2.jpg"></div>
+<div class="slide"><img src="slide3.jpg"></div>
+<div class="slide"><img src="slide4.jpg"></div>
+<div class="slide"><img src="slide5.jpg"></div>
+<div class="slide"><img src="slide6.jpg"></div>
+<div class="slide"><img src="slide7.jpg"></div>
+
+<div class="dots"></div>
+</div>
+
+<!-- PRICE DISPLAY -->
+<div class="card">
+<h2 id="productName"> </h2>
+<div class="price" id="productPrice">—</div>
+</div>
+
+<!-- CUSTOMER INFO -->
+<form>
+
+<label for="customerName"></label>
+<input type="text" id="customerName" name="customerName" required>
+
+<label for="customerPhone"> </label>
+<input type="text" id="customerPhone" name="customerPhone" required>
+
+<label for="customerState"></label>
+<input type="text" id="customerState" name="customerState" required>
+
+<label for="customerProduct"></label>
+<input type="text" id="customerProduct" name="customerProduct" value="—" readonly>
+
+<h3 style="text-align:center;margin-bottom:15px"> </h3>
+<div class="bags">
+
+<label class="bag-card">
+<input type="radio" name="product" data-name="Celine" data-price="3000 " onclick="updateProduct(this)" required>
+<img src="slide1.jpg">
+<div><strong>Celine</strong><span>3000 </span></div>
+</label>
+
+<label class="bag-card">
+<input type="radio" name="product" data-name="Dior" data-price="2700 " onclick="updateProduct(this)">
+<img src="slide2.jpg">
+<div><strong>Dior</strong><span>2700 </span></div>
+</label>
+
+<label class="bag-card">
+<input type="radio" name="product" data-name="Prada" data-price="3000 " onclick="updateProduct(this)">
+<img src="slide3.jpg">
+<div><strong>Prada</strong><span>3000 </span></div>
+</label>
+
+<label class="bag-card">
+<input type="radio" name="product" data-name="Dior" data-price="2600 " onclick="updateProduct(this)">
+<img src="slide4.jpg">
+<div><strong>Dior</strong><span>2600 </span></div>
+</label>
+
+<label class="bag-card">
+<input type="radio" name="product" data-name="Prada" data-price="3000 " onclick="updateProduct(this)">
+<img src="slide5.jpg">
+<div><strong>Prada</strong><span>3000 </span></div>
+</label>
+
+<label class="bag-card">
+<input type="radio" name="product" data-name="Dior" data-price="2500 " onclick="updateProduct(this)">
+<img src="slide6.jpg">
+<div><strong>Dior</strong><span>2500 </span></div>
+</label>
+
+<label class="bag-card">
+<input type="radio" name="product" data-name="Shole" data-price="2700 " onclick="updateProduct(this)">
+<img src="slide7.jpg">
+<div><strong>Shole</strong><span>2700 </span></div>
+</label>
+
+</div>
+
+<label></label>
+<textarea></textarea>
+
+<button> </button>
+</form>
+
+<footer>
+ 0796024565<br>
+© Chik & Sac
+</footer>
+
+<script>
+let slides=document.querySelectorAll('.slide');
+let dotsContainer=document.querySelector('.dots');
+let index=0;
+
+slides.forEach((_,i)=>{
+let d=document.createElement('span');
+d.className='dot'+(i===0?' active':'');
+d.onclick=()=>showSlide(i);
+dotsContainer.appendChild(d);
+});
+
+let dots=document.querySelectorAll('.dot');
+
+function showSlide(i){
+slides[index].classList.remove('active');
+dots[index].classList.remove('active');
+index=i;
+slides[index].classList.add('active');
+dots[index].classList.add('active');
+}
+
+function nextSlide(){showSlide((index+1)%slides.length)}
+function prevSlide(){showSlide((index-1+slides.length)%slides.length)}
+
+setInterval(nextSlide,4000);
+
+function updateProduct(el){
+document.getElementById('productName').innerText = el.dataset.name;
+document.getElementById('productPrice').innerText = el.dataset.price;
+document.getElementById('customerProduct').value = el.dataset.name + " - " + el.dataset.price;
+}
+</script>
+
+</body>
+</html>
